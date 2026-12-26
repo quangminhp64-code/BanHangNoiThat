@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương trình Ưu Đãi - TLU Furniture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+
+    <style>
+        .offers-banner {
+            width: 100%;
+            height: 380px;
+            position: relative;
+            background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1538688525198-9b88f6f53126?w=1280&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .offers-banner-content h2 {
+            font-size: 46px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+        .offers-banner-content p {
+            font-size: 16px;
+            font-weight: 500;
+            background: #eb715b;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 4px;
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/cart-BxlsV8WM.js"></script>
+  <script type="module" crossorigin src="/assets/detail-BJ1HtFQ0.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/cart-COIGf9Hh.css">
+  <link rel="stylesheet" crossorigin href="/assets/home-C-4aZlE3.css">
+  <link rel="stylesheet" crossorigin href="/assets/products-0HWNsHWJ.css">
+</head>
+<body>
+
+    <header>
+    <div class="container header-top">
+        <a href="/index.html" class="logo">tlu<span>.</span></a>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Tìm kiếm sản phẩm...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="header-actions">
+            <a href="/login.html" class="action-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                <i class="far fa-user" style="font-size: 20px; margin-right: 10px;"></i>
+                <div class="action-text">
+                    <span style="font-size: 12px; color: #666;">Đăng nhập / Đăng ký</span><br>
+                    <strong style="font-size: 14px; color: #111;">Tài khoản của tôi</strong>
+                </div>
+            </a>
+            
+            <a href="/cart.html" class="action-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                <div class="cart-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8.5 7V5a3.5 3.5 0 0 1 7 0v2"></path>
+                        <path d="M4 7h16v6.5"></path>
+                        <path d="M4 7v12h8"></path>
+                        <path d="M18 16v6"></path>
+                        <path d="M15 19h6"></path>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </div>
+                <span class="cart-text">Giỏ hàng</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="main-nav container">
+        <ul>
+            <li><a href="/products.html">Sản phẩm</a></li>
+            <li><a href="/offers.html">Khuyến mãi</a></li>
+            <li><a href="/blog.html">Tin tức</a></li>
+            <li><a href="/about.html">Về TLU</a></li>
+            <li><a href="/stores.html">Cửa hàng</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <div class="breadcrumb-wrapper">
+        <div class="container breadcrumb">
+            <a href="/index.html">Trang chủ</a>
+            <span class="separator">/</span>
+            <span class="current">Chương trình Ưu đãi lớn TLU</span>
+        </div>
+    </div>
+
+    <section class="offers-banner">
+        <div class="offers-banner-content">
+            <h2>SEASON SALE</h2>
+            <p>Ưu đãi lên đến 50% - Toàn bộ các dòng sản phẩm</p>
+        </div>
+    </section>
+
+    <main class="container" style="padding: 20px 15px 5px;">
+        <div class="page-header">
+            <h1 class="page-title">Sản phẩm khuyến mãi</h1>
+            <div class="sort-box">
+                <select><option>Mức giảm giá: Cao xuống thấp</option></select>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-label"><i class="fas fa-filter"></i> BỘ LỌC</div>
+            <div class="filter-options">
+                <select><option>DANH MỤC</option></select>
+                <select><option>GIÁ SẢN PHẨM</option></select>
+                <select><option>MÀU SẮC</option></select>
+            </div>
+        </div>
+
+        <div class="product-grid" style="margin-bottom: 40px;">
+            
+            <div class="product-card" data-id="nem-signature" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Nệm" class="js-grid-img"><div class="discount-tag">-24%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Nệm Lò Xo TLU Sleep Signature</h3>
+                    <div class="product-pricing"><span class="new-price">7,990,000đ</span><span class="old-price">10,490,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="dalumd-301" style="cursor: pointer;">
+                <div class="product-image-wrapper">
+                    <img src="" alt="Giường" class="js-grid-img"><div class="discount-tag">-18%</div>
+                    <div class="price-overlay"><div class="price-left">Chỉ còn<br><strong>8.066.500đ</strong></div><div>Mã: <strong>MOHO26BR15.TS</strong></div></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Giường Ngủ Gỗ Tràm TLU DALUMD 301 Ver 2</h3>
+                    <div class="product-pricing"><span class="new-price">9,490,000đ</span><span class="old-price">10,990,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="kitchen-standard" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Tủ bếp" class="js-grid-img"><div class="discount-tag">NEW</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">HỆ TỦ BẾP TLU KITCHEN DÒNG STANDARD</h3>
+                    <div class="product-pricing"><span class="new-price">Giá từ 35.000.000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="koster-combo" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Combo" class="js-grid-img"><div class="discount-tag">-21%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Full Combo Phòng Ngủ TLU KOSTER Màu Nâu</h3>
+                    <div class="product-pricing"><span class="new-price">14,990,000đ</span><span class="old-price">18,970,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="moya-combo" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Moya" class="js-grid-img"><div class="discount-tag">-35%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Combo Phòng Ngủ TLU MOYA (Có Hộc & Ổ Điện)</h3>
+                    <div class="product-pricing"><span class="new-price">15,490,000đ</span><span class="old-price">23,980,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="sofa-riga" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Riga" class="js-grid-img"><div class="discount-tag">-37%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Ghế Sofa Da TLU RIGA 2m</h3>
+                    <div class="product-pricing"><span class="new-price">11,490,000đ</span><span class="old-price">18,290,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="giuong-comet" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Comet" class="js-grid-img"><div class="discount-tag">-19%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Giường Ngủ Bọc Vải Phong Cách Ý TLU COMET</h3>
+                    <div class="product-pricing"><span class="new-price">14,490,000đ</span><span class="old-price">16,990,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="giuong-bond" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Bond" class="js-grid-img"><div class="discount-tag">-14%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Giường Ngủ Bọc Vải Cao Cấp TLU BOND</h3>
+                    <div class="product-pricing"><span class="new-price">14,990,000đ</span><span class="old-price">17,490,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="sofa-mochi" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Mochi" class="js-grid-img"><div class="discount-tag">-29%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Ghế Sofa 1m8 TLU MOCHI</h3>
+                    <div class="product-pricing"><span class="new-price">9,990,000đ</span><span class="old-price">13,990,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="armchair-olly" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Olly" class="js-grid-img"><div class="discount-tag">-41%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Ghế Armchair Thư Giãn Kèm Đôn TLU OLLY</h3>
+                    <div class="product-pricing"><span class="new-price">10,990,000đ</span><span class="old-price">18,480,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="giuong-blink" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Blink" class="js-grid-img"><div class="discount-tag">-9%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Giường Ngủ Bọc Da Cao Cấp TLU BLINK</h3>
+                    <div class="product-pricing"><span class="new-price">15,990,000đ</span><span class="old-price">17,490,000đ</span></div>
+                </div>
+            </div>
+
+            <div class="product-card" data-id="tu-ao-astro" style="cursor: pointer;">
+                <div class="product-image-wrapper"><img src="" alt="Astro" class="js-grid-img"><div class="discount-tag">-15%</div></div>
+                <div class="product-info">
+                    <h3 class="product-title">Combo Tủ Quần Áo Cánh Kính TLU ASTRO</h3>
+                    <div class="product-pricing"><span class="new-price">23,490,000đ</span><span class="old-price">27,480,000đ</span></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="pagination">
+            <a href="#" class="page-num active">1</a>
+            <a href="#" class="page-next"><i class="fas fa-arrow-right"></i></a>
+        </div>
+    </main>
+
+    <section class="policies-section container">
+    <div class="policies-wrapper">
+        
+        <div class="policy-item">
+            <div class="policy-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="21" r="1"></circle>
+                    <circle cx="17" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    <path d="M12 9h6M14 6h4M15 12h3"></path>
+                </svg>
+            </div>
+            <h4>Giao Hàng & Lắp Đặt</h4>
+            <p>Miễn Phí</p>
+        </div>
+        
+        <div class="policy-item">
+            <div class="policy-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.67-.19"></path>
+                    <text x="12" y="15.5" font-size="7.5" font-family="'Inter', sans-serif" font-weight="600" fill="#555" text-anchor="middle">1/1</text>
+                </svg>
+            </div>
+            <h4>Đổi Trả 1 - 1</h4>
+            <p>Miễn Phí</p>
+        </div>
+        
+        <div class="policy-item">
+            <div class="policy-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 11 2 2 4-4"></path>
+                </svg>
+            </div>
+            <h4>Bảo Hành Đến 5 Năm</h4>
+            <p>Miễn Phí</p>
+        </div>
+        
+        <div class="policy-item">
+            <div class="policy-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    <text x="14" y="9" font-size="6.5" font-family="'Inter', sans-serif" font-weight="700" fill="#555">24/7</text>
+                </svg>
+            </div>
+            <h4>Tư Vấn Thiết Kế</h4>
+            <p>Miễn Phí</p>
+        </div>
+
+    </div>
+</section>
+    <footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <h3 class="footer-title">NỘI THẤT TLU</h3>
+            <p>Nội Thất TLU là thương hiệu đến từ HaNoi với gần 40 năm kinh nghiệm trong việc sản xuất và xuất khẩu nội thất đạt chuẩn quốc tế.</p>
+        </div>
+        
+        <div class="footer-col">
+            <h3 class="footer-title">THÔNG TIN</h3>
+            <ul class="footer-links">
+                <li><a href="#">Chính Sách Bán Hàng</a></li>
+                <li><a href="/policy-delivery.html">Chính Sách Giao Hàng & Lắp Đặt</a></li>
+                <li><a href="/policy-warranty.html">Chính Sách Bảo Hành & Bảo Trì</a></li>
+                <li><a href="#">Chính Sách Đổi Trả</a></li>
+                
+                <li><a href="/support.html">Hỗ Trợ Gửi Khiếu Nại</a></li>
+                
+                <li><a href="#">Khách Hàng Thân Thiết – TLUmie</a></li>
+                <li><a href="#">Chính Sách Đối Tác Bán Hàng</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-col">
+            <h3 class="footer-title">THÔNG TIN LIÊN HỆ</h3>
+            <div class="contact-info">
+                <p><strong>[Trụ sở chính]</strong></p>
+                <p>Đ. Nghiêm Xuân Yêm, Định<br>Công, Hà Nội 100000, Việt Nam</p>
+                <p>Hotline: 033333333</p>
+                <p>0333333333 (Hotline/Zalo)</p>
+                <p>0666666666 (Đội Giao Hàng)</p>
+                <p>cskh@tlu.com.vn</p>
+                <p>Công Ty Cổ Phần Hợp Tác Kinh Tế<br>Và Xuất Nhập Khẩu Hanoi -<br>STK: 00000000000 -<br>Vietcombank CN HCM</p>
+            </div>
+        </div>
+        
+            <div class="footer-col">
+    <h3 class="footer-title">FANPAGE</h3>
+    <div class="fb-widget">
+        <div class="fb-header">
+            <img src="data:image/png;base64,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" alt="TLU" style="height: 40px; width: 40px; object-fit: contain; background: #fff; padding: 2px; border: 1px solid #eee;">
+            <div class="fb-meta">
+                <a href="#">Nội Thất TLU</a>
+                <span>104K người theo dõi</span>
+            </div>
+        </div>
+        <a href="#" class="fb-follow-btn"><i class="fab fa-facebook-square"></i> Theo dõi Trang</a>
+    </div>
+</div>
+</div>
+    </div>
+
+    <div class="footer-social-section">
+        <div class="social-icons">
+            <a href="#" class="social-icon fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon yt"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-icon ig"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon tt"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <a href="#" class="map-link">Chỉ đường đến showroom trên Google Maps</a>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2026 Nội Thất TLU.</p>
+    </div>
+</footer>
+
+<div class="floating-buttons">
+    <a class="float-btn btn-phone"><i class="fas fa-phone-alt"></i></a>
+    <a class="float-btn btn-zalo">Zalo</a>
+    <a class="float-btn btn-msg"><i class="fab fa-facebook-messenger"></i></a>
+    <a class="float-btn btn-top"><i class="fas fa-chevron-up"></i></a>
+</div>
+
+</body>
+</html>

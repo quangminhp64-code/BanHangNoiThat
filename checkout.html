@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán đơn hàng - TLU Furniture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .checkout-main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 15px 80px;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* ĐỊNH DẠNG FORM KHỐI BO TRÒN TRẮNG CHUẨN MẪU */
+        .checkout-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #eef0f2;
+        }
+        .checkout-left-column {
+            flex: 1.3;
+        }
+        .checkout-right-column {
+            flex: 1;
+        }
+
+        /* KHỐI CHỨA THÔNG TIN USER */
+        .user-profile-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        .avatar-info-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-avatar-circle {
+            width: 44px;
+            height: 44px;
+            background: #000;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .user-meta-text h4 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: #111;
+        }
+        .user-meta-text p {
+            margin: 0;
+            font-size: 12px;
+            color: #777;
+        }
+        .logout-btn-link {
+            font-size: 13px;
+            color: #666;
+            text-decoration: none;
+        }
+        .logout-btn-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ĐỊNH DẠNG TIÊU ĐỀ KHỐI CHỨC NĂNG */
+        .card-header-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111;
+            margin: 0 0 16px 0;
+            text-transform: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* CẤU TRÚC FORM INPUT TRÊN NỀN TRẮNG */
+        .form-inputs-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .input-with-icon-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .checkout-field-input {
+            width: 100%;
+            border: 1px solid #d9d9d9;
+            padding: 14px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            color: #333;
+            box-sizing: border-box;
+            outline: none;
+            border-radius: 6px;
+            background-color: #fff;
+            transition: border-color 0.2s;
+        }
+        .checkout-field-input:focus {
+            border-color: #111;
+        }
+        .vn-flag-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 14px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg') no-repeat center;
+            background-size: cover;
+            border: 1px solid #eee;
+        }
+
+        /* PHƯƠNG THỨC GIAO HÀNG VÀ THANH TOÁN */
+        .disabled-info-placeholder {
+            background-color: #f0f0f0;
+            color: #888;
+            padding: 14px 16px;
+            font-size: 13.5px;
+            border-radius: 6px;
+        }
+        .payment-methods-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 1px solid #eeb0f2;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .payment-method-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            cursor: pointer;
+        }
+        .payment-method-row:last-child {
+            border-bottom: none;
+        }
+        .payment-method-row input[type="radio"] {
+            margin: 0;
+            width: 18px;
+            height: 18px;
+            accent-color: #111;
+            cursor: pointer;
+        }
+        .payment-method-row img {
+            height: 22px;
+            object-fit: contain;
+        }
+        .payment-method-label {
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* DANH SÁCH GIỎ HÀNG THU NHỎ BÊN PHẢI */
+        .cart-mini-products {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .cart-mini-item {
+            display: flex;
+            gap: 15px;
+            position: relative;
+        }
+        .mini-img-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            border: 1px solid #eeb0f2;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .mini-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .mini-details-box {
+            flex: 1;
+        }
+        .mini-p-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 4px 0;
+            padding-right: 25px;
+            line-height: 1.4;
+        }
+        .mini-p-meta {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 6px;
+            background: #f5f5f5;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .mini-prices-line {
+            font-size: 13px;
+        }
+        .mini-old-price {
+            text-decoration: line-through;
+            color: #bbb;
+            margin-right: 8px;
+        }
+        .mini-current-price {
+            color: #eb715b;
+            font-weight: 700;
+        }
+        .pink-saved-text {
+            font-size: 11px;
+            color: #e91e63;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+        .mini-delete-icon {
+            position: absolute;
+            right: 0;
+            top: 2px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .mini-delete-icon:hover { color: #f44336; }
+
+        /* KHỐI NHẬP MÃ KHUYẾN MÃI */
+        .coupon-box-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .select-coupon-dropdown {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        .badge-discount-pink {
+            background-color: #e3f2fd;
+            color: #1e88e5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .apply-coupon-btn {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 0 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* KHỐI TÍNH TIỀN TỔNG CỘNG CUỐI */
+        .calculation-rows-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .calc-row-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13.5px;
+            color: #555;
+        }
+        .final-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .final-total-row span {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111;
+        }
+        .final-total-row strong {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111;
+        }
+        .place-order-submit-btn {
+            width: 100%;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+        .place-order-submit-btn:hover {
+            background-color: #222;
+        }
+        .checkout-message, .checkout-field-error {
+            color: #b42318;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .checkout-message.success {
+            color: #18794e;
+        }
+        .checkout-field-error[hidden], .checkout-message[hidden] {
+            display: none;
+        }
+        .checkout-field-input[aria-invalid="true"] {
+            border-color: #b42318;
+        }
+        .place-order-submit-btn:disabled {
+            cursor: wait;
+            opacity: 0.7;
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/cart-BxlsV8WM.js"></script>
+  <script type="module" crossorigin src="/assets/detail-BJ1HtFQ0.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/cart-COIGf9Hh.css">
+  <link rel="stylesheet" crossorigin href="/assets/home-C-4aZlE3.css">
+</head>
+<body>
+
+    <header>
+    <div class="container header-top">
+        <a href="/index.html" class="logo">tlu<span>.</span></a>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Tìm kiếm sản phẩm...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="header-actions">
+            <a href="/login.html" class="action-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                <i class="far fa-user" style="font-size: 20px; margin-right: 10px;"></i>
+                <div class="action-text">
+                    <span style="font-size: 12px; color: #666;">Đăng nhập / Đăng ký</span><br>
+                    <strong style="font-size: 14px; color: #111;">Tài khoản của tôi</strong>
+                </div>
+            </a>
+            
+            <a href="/cart.html" class="action-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                <div class="cart-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8.5 7V5a3.5 3.5 0 0 1 7 0v2"></path>
+                        <path d="M4 7h16v6.5"></path>
+                        <path d="M4 7v12h8"></path>
+                        <path d="M18 16v6"></path>
+                        <path d="M15 19h6"></path>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </div>
+                <span class="cart-text">Giỏ hàng</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="main-nav container">
+        <ul>
+            <li><a href="/products.html">Sản phẩm</a></li>
+            <li><a href="/offers.html">Khuyến mãi</a></li>
+            <li><a href="/blog.html">Tin tức</a></li>
+            <li><a href="/about.html">Về TLU</a></li>
+            <li><a href="/stores.html">Cửa hàng</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <div class="checkout-main-content">
+        
+        <div class="checkout-left-column">
+            
+            <div class="checkout-card">
+                <div class="card-header-title">
+                    <span>Tài khoản</span>
+                    <a href="/login.html" class="logout-btn-link checkout-logout">Đăng xuất</a>
+                </div>
+                <div class="user-profile-summary">
+                    <div class="avatar-info-box">
+                        <div class="user-avatar-circle">DT</div>
+                        <div class="user-meta-text">
+                            <h4 id="checkout-user-name">Đang tải tài khoản...</h4>
+                            <p id="checkout-user-email"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-card">
+                <h3 class="card-header-title">Thông tin giao hàng</h3>
+                <form id="main-checkout-processing-form" novalidate>
+                    <p class="checkout-message" id="checkout-message" role="alert" aria-live="polite" hidden></p>
+                    <div class="form-inputs-stack">
+                        <div>
+                            <input type="text" class="checkout-field-input" name="fullName" placeholder="Nhập họ và tên" autocomplete="name" maxlength="120" required>
+                            <span class="checkout-field-error" hidden></span>
+                        </div>
+                        
+                        <div class="input-with-icon-wrapper">
+                            <input type="tel" class="checkout-input checkout-field-input" name="phone" placeholder="Nhập số điện thoại" autocomplete="tel" required style="padding-right: 50px;">
+                            <div class="vn-flag-icon"></div>
+                            <span class="checkout-field-error" hidden></span>
+                        </div>
+
+                        <input type="text" class="checkout-field-input" value="Vietnam" readonly style="background-color: #fdfdfd; color: #555;">
+                        <div>
+                            <input type="text" class="checkout-field-input" name="address" placeholder="Địa chỉ, tên đường" autocomplete="street-address" maxlength="200" required>
+                            <span class="checkout-field-error" hidden></span>
+                        </div>
+                        <div>
+                            <input type="text" class="checkout-field-input" name="region" placeholder="Tỉnh/TP, Quận/Huyện, Phường/Xã" autocomplete="address-level1" maxlength="120" required>
+                            <span class="checkout-field-error" hidden></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="checkout-card">
+                <h3 class="card-header-title">Phương thức giao hàng</h3>
+                <div class="disabled-info-placeholder">Giao hàng tận nơi. Phí giao hàng sẽ được nhân viên xác nhận sau khi đặt hàng.</div>
+            </div>
+
+            <div class="checkout-card">
+                <h3 class="card-header-title">Phương thức thanh toán</h3>
+                <div class="payment-methods-list">
+    
+    <label class="payment-method-row">
+        <input type="radio" name="paymentMethod" form="main-checkout-processing-form" value="bank_transfer" checked>
+        <div class="payment-icon-container" style="background-color: #e3f2fd;">
+            <i class="fas fa-university" style="color: #0d47a1; font-size: 18px;"></i>
+        </div>
+        <span class="payment-method-label">Thanh toán chuyển khoản qua ngân hàng</span>
+    </label>
+
+    <label class="payment-method-row">
+        <input type="radio" name="paymentMethod" form="main-checkout-processing-form" value="card_on_delivery">
+        <div class="payment-icon-container" style="background-color: #efebe9;">
+            <i class="fas fa-credit-card" style="color: #4e342e; font-size: 18px;"></i>
+        </div>
+        <span class="payment-method-label">Thanh toán quẹt thẻ khi giao hàng (POS)</span>
+    </label>
+
+    <label class="payment-method-row">
+        <input type="radio" name="paymentMethod" form="main-checkout-processing-form" value="vnpay">
+        <div class="payment-icon-container" style="background-color: #e8f5e9;">
+            <i class="fas fa-qrcode" style="color: #2e7d32; font-size: 18px;"></i>
+        </div>
+        <span class="payment-method-label">Thanh toán online qua cổng VNPay (ATM/Visa/MasterCard/JCB/QR Pay trên Internet Banking)</span>
+    </label>
+
+    <label class="payment-method-row">
+        <input type="radio" name="paymentMethod" form="main-checkout-processing-form" value="momo">
+        <div class="payment-icon-container" style="background-color: #fce4ec;">
+            <i class="fas fa-wallet" style="color: #d81b60; font-size: 18px;"></i>
+        </div>
+        <span class="payment-method-label">Thanh toán online qua ví MoMo</span>
+    </label>
+
+    <label class="payment-method-row">
+        <input type="radio" name="paymentMethod" form="main-checkout-processing-form" value="vcb_qr">
+        <div class="payment-icon-container" style="background-color: #e8f5e9;">
+            <i class="fas fa-bolt" style="color: #4caf50; font-size: 18px;"></i>
+        </div>
+        <span class="payment-method-label">Chuyển khoản qua QR - VCB</span>
+    </label>
+
+</div>
+                <span class="checkout-field-error" data-field-error="paymentMethod" hidden></span>
+            </div>
+
+            <div class="checkout-card">
+                <h3 class="card-header-title">Ghi chú đơn hàng</h3>
+                <input type="text" class="checkout-field-input" name="note" form="main-checkout-processing-form" maxlength="500" placeholder="Ghi chú đơn hàng" style="border: 1px solid #ddd; border-radius: 6px;">
+                <span class="checkout-field-error" data-field-error="note" hidden></span>
+            </div>
+
+        </div>
+
+        <div class="checkout-right-column">
+            
+            <div class="checkout-card">
+                <h3 class="card-header-title">Giỏ hàng</h3>
+                <p class="checkout-field-error" id="checkout-cart-error" role="alert" hidden></p>
+                <div class="cart-mini-products" id="checkout-cart-items"></div>
+            </div>
+
+            <div class="checkout-card">
+                <h3 class="card-header-title">Tóm tắt đơn hàng</h3>
+                <div class="calculation-rows-stack">
+                    <div class="calc-row-item">
+                        <span>Tổng tiền hàng</span>
+                        <span id="checkout-subtotal">0đ</span>
+                    </div>
+                    <div class="calc-row-item">
+                        <span>Phí vận chuyển</span>
+                        <span>Nhân viên xác nhận</span>
+                    </div>
+                </div>
+                
+                <div class="final-total-row">
+                    <span>Tổng thanh toán</span>
+                    <strong id="checkout-total">0đ</strong>
+                </div>
+
+                <button type="submit" form="main-checkout-processing-form" class="place-order-submit-btn">Đặt hàng</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <h3 class="footer-title">NỘI THẤT TLU</h3>
+            <p>Nội Thất TLU là thương hiệu đến từ HaNoi với gần 40 năm kinh nghiệm trong việc sản xuất và xuất khẩu nội thất đạt chuẩn quốc tế.</p>
+        </div>
+        
+        <div class="footer-col">
+            <h3 class="footer-title">THÔNG TIN</h3>
+            <ul class="footer-links">
+                <li><a href="#">Chính Sách Bán Hàng</a></li>
+                <li><a href="/policy-delivery.html">Chính Sách Giao Hàng & Lắp Đặt</a></li>
+                <li><a href="/policy-warranty.html">Chính Sách Bảo Hành & Bảo Trì</a></li>
+                <li><a href="#">Chính Sách Đổi Trả</a></li>
+                
+                <li><a href="/support.html">Hỗ Trợ Gửi Khiếu Nại</a></li>
+                
+                <li><a href="#">Khách Hàng Thân Thiết – TLUmie</a></li>
+                <li><a href="#">Chính Sách Đối Tác Bán Hàng</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-col">
+            <h3 class="footer-title">THÔNG TIN LIÊN HỆ</h3>
+            <div class="contact-info">
+                <p><strong>[Trụ sở chính]</strong></p>
+                <p>Đ. Nghiêm Xuân Yêm, Định<br>Công, Hà Nội 100000, Việt Nam</p>
+                <p>Hotline: 033333333</p>
+                <p>0333333333 (Hotline/Zalo)</p>
+                <p>0666666666 (Đội Giao Hàng)</p>
+                <p>cskh@tlu.com.vn</p>
+                <p>Công Ty Cổ Phần Hợp Tác Kinh Tế<br>Và Xuất Nhập Khẩu Hanoi -<br>STK: 00000000000 -<br>Vietcombank CN HCM</p>
+            </div>
+        </div>
+        
+            <div class="footer-col">
+    <h3 class="footer-title">FANPAGE</h3>
+    <div class="fb-widget">
+        <div class="fb-header">
+            <img src="data:image/png;base64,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" alt="TLU" style="height: 40px; width: 40px; object-fit: contain; background: #fff; padding: 2px; border: 1px solid #eee;">
+            <div class="fb-meta">
+                <a href="#">Nội Thất TLU</a>
+                <span>104K người theo dõi</span>
+            </div>
+        </div>
+        <a href="#" class="fb-follow-btn"><i class="fab fa-facebook-square"></i> Theo dõi Trang</a>
+    </div>
+</div>
+</div>
+    </div>
+
+    <div class="footer-social-section">
+        <div class="social-icons">
+            <a href="#" class="social-icon fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon yt"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-icon ig"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon tt"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <a href="#" class="map-link">Chỉ đường đến showroom trên Google Maps</a>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2026 Nội Thất TLU.</p>
+    </div>
+</footer>
+
+<div class="floating-buttons">
+    <a class="float-btn btn-phone"><i class="fas fa-phone-alt"></i></a>
+    <a class="float-btn btn-zalo">Zalo</a>
+    <a class="float-btn btn-msg"><i class="fab fa-facebook-messenger"></i></a>
+    <a class="float-btn btn-top"><i class="fas fa-chevron-up"></i></a>
+</div>
+
+</body>
+</html>
